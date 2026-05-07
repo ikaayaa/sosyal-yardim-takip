@@ -1,0 +1,5 @@
+.logo-dashboard {
+  /* filter: brightness(0); */
+
+  @apply h-[100px];
+}

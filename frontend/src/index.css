@@ -1,0 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  margin: 0;
+  list-style: none;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  font-family: 'JetBrains-Mono', sans-serif;
+  @apply bg-passive text-primary;
+}
+
+.ant-btn-primary {
+  background-color: #1677ff;
+}
+
+.layout-sidebar {
+  @apply flex-1;
+}
+
+.layout-main {
+  @apply flex-4;
+}
+
+.page-side {
+  @apply p-5 min-h-[768px] space-y-5;
+}
+
+.sidebar-style {
+  @apply flex items-center space-x-2 pl-3;
+}
+
+.h1-style {
+  @apply underline underline-offset-8 text-2xl;
+}

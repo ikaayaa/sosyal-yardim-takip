@@ -1,0 +1,7 @@
+.hide-label .ant-descriptions-item-label {
+  display: none;
+}
+
+.expand-content .ant-descriptions-item-content {
+  grid-column: span 2; /* İçeriği genişletmek için grid-column kullanın */
+}
