@@ -9,14 +9,14 @@ export default function Login() {
   const onFinish = async (values) => {
     setLoading(true)
     try {
-      const res = await fetch(
-        import.meta.env.VITE_APP_SERVER_URL + 'api/auth/login',
-        {
-          method: 'POST',
-          body: JSON.stringify(values),
-          headers: { 'Content-type': 'application/json; charset=UTF-8' }
-        }
-      )
+      const baseServerUrl = (
+        import.meta.env.VITE_APP_SERVER_URL || 'http://localhost:3000/'
+      ).replace(/\/?$/, '/')
+      const res = await fetch(`${baseServerUrl}api/auth/login`, {
+        method: 'POST',
+        body: JSON.stringify(values),
+        headers: { 'Content-type': 'application/json; charset=UTF-8' }
+      })
       const user = await res.json()
       if (res.status === 200) {
         localStorage.setItem(

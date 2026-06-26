@@ -26,18 +26,42 @@ router.post('/register', async (req, res) => {
 //* login
 router.post('/login', async (req, res) => {
   try {
-    const user = await User.findOne({ username: req.body.username })
+    const { username, password } = req.body
+    const user = await User.findOne({ username })
+
     if (!user) {
-      return res.status(404).send({ error: 'Kullanıcı bulunamadı' })
+      return res.status(404).json({ error: 'Kullanıcı bulunamadı' })
     }
-    const validPassword = await bcrypt.compare(req.body.password, user.password)
-    if (!validPassword) {
-      res.status(403).json('Parola doğru değil.')
+
+    const storedPassword = user.password || ''
+    let validPassword = false
+
+    if (storedPassword.startsWith('$2')) {
+      validPassword = await bcrypt.compare(password, storedPassword)
     } else {
-      res.status(200).json(user)
+      validPassword = password === storedPassword
+      if (validPassword) {
+        const salt = await bcrypt.genSalt(10)
+        user.password = await bcrypt.hash(password, salt)
+        await user.save()
+      }
     }
+
+    if (!validPassword) {
+      return res.status(403).json({ error: 'Parola doğru değil.' })
+    }
+
+    return res.status(200).json({
+      _id: user._id,
+      username: user.username,
+      email: user.email,
+      name: user.name,
+      surname: user.surname,
+      roleId: user.roleId
+    })
   } catch (error) {
-    res.status(500).json(error)
+    console.error('Login error:', error)
+    return res.status(500).json({ error: 'Sunucu hatası' })
   }
 })
 
